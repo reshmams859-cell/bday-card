@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Love Story 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+/* SKY */
+#sky {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#87CEEB, #ffffff);
+  transition: background 4s;
+}
+
+/* GROUND */
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: linear-gradient(#4CAF50, #2e7d32);
+}
+
+/* SUN */
+.sun {
+  position: absolute;
+  top: 50px;
+  right: 100px;
+  width: 80px;
+  height: 80px;
+  background: yellow;
+  border-radius: 50%;
+  box-shadow: 0 0 40px yellow;
+  transition: opacity 3s;
+}
+
+/* MOON */
+.moon {
+  position: absolute;
+  top: 60px;
+  right: 120px;
+  width: 70px;
+  height: 70px;
+  background: #eee;
+  border-radius: 50%;
+  box-shadow: 0 0 20px white;
+  display: none;
+}
+
+/* CHARACTER BASE */
+.character {
+  position: absolute;
+  bottom: 35%;
+  width: 60px;
+  height: 120px;
+}
+
+/* HEAD */
+.head {
+  width: 50px;
+  height: 50px;
+  background: #ffcc99;
+  border-radius: 50%;
+  margin: auto;
+}
+
+/* BODY */
+.body {
+  width: 40px;
+  height: 60px;
+  margin: auto;
+  border-radius: 10px;
+}
+
+/* BOY */
+.boy { left: 10%; }
+.boy .body { background: #2196F3; }
+
+/* GIRL */
+.girl { left: 70%; }
+.girl .body { background: #ff69b4; }
+
+/* MOVEMENT */
+@keyframes walkBoy {
+  0% { left: 10%; }
+  100% { left: 40%; }
+}
+
+.walk {
+  animation: walkBoy 5s forwards;
+}
+
+/* CAKE */
+.cake {
+  position: absolute;
+  bottom: 35%;
+  left: 45%;
+  width: 90px;
+  height: 70px;
+  background: #8B4513;
+  border-radius: 10px;
+  display: none;
+}
+
+.cake::after {
+  content: "🎂";
+  font-size: 40px;
+  position: absolute;
+  top: -30px;
+  left: 20px;
+}
+
+/* TEXT */
+#text {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 28px;
+  color: white;
+  text-shadow: 0 0 10px black;
+}
+
+/* STARS */
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* LYING */
+.lie {
+  transform: rotate(90deg);
+}
+
+/* BUTTON */
+button {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 25px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div class="ground"></div>
+<div class="sun" id="sun"></div>
+<div class="moon" id="moon"></div>
+
+<div id="text">A Beautiful Day Begins 🌸</div>
+
+<!-- BOY -->
+<div class="character boy" id="boy">
+  <div class="head"></div>
+  <div class="body"></div>
+</div>
+
+<!-- GIRL -->
+<div class="character girl" id="girl">
+  <div class="head"></div>
+  <div class="body"></div>
+</div>
+
+<!-- CAKE -->
+<div class="cake" id="cake"></div>
+
+<button onclick="start()">Start Our Story 💖</button>
+
+<script>
+
+function start(){
+  document.querySelector("button").style.display="none";
+
+  // Scene 1: Walk & meet
+  document.getElementById("text").innerText="They Meet in a Garden 🌳";
+  document.getElementById("boy").classList.add("walk");
+
+  setTimeout(()=>{
+    document.getElementById("girl").style.left="45%";
+    document.getElementById("text").innerText="They Laugh & Play Together 😊";
+  },3000);
+
+  // Scene 2: Birthday
+  setTimeout(()=>{
+    document.getElementById("text").innerText="A Surprise Birthday 🎂";
+    document.getElementById("cake").style.display="block";
+  },7000);
+
+  // Scene 3: Sunset → Night
+  setTimeout(()=>{
+    document.getElementById("text").innerText="The Day Turns into Night 🌙";
+    document.getElementById("sky").style.background="linear-gradient(#0d1b2a, black)";
+    document.getElementById("sun").style.opacity="0";
+    document.getElementById("moon").style.display="block";
+
+    // stars
+    for(let i=0;i<100;i++){
+      let s=document.createElement("div");
+      s.className="star";
+      s.style.top=Math.random()*100+"%";
+      s.style.left=Math.random()*100+"%";
+      document.body.appendChild(s);
+    }
+
+  },11000);
+
+  // Scene 4: Ending
+  setTimeout(()=>{
+    document.getElementById("text").innerText="Together Under the Stars ❤️";
+    let boy=document.getElementById("boy");
+    let girl=document.getElementById("girl");
+
+    boy.classList.add("lie");
+    girl.classList.add("lie");
+
+    boy.style.left="42%";
+    girl.style.left="52%";
+  },16000);
+}
+
+</script>
+
+</body>
+</html>
